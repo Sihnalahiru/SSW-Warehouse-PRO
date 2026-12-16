@@ -39,6 +39,36 @@ for(let i=-26;i<=26;i+=2){const l=box(scene,i,.012,0,.025,.01,56,mat(0x879198));
 for(const x of [-10,10]){box(scene,x,4,-8,.35,8,.35,metal);box(scene,x,4,8,.35,8,.35,metal);for(let y=1.2;y<8;y+=2)box(scene,x,y,0,.35,.12,.35,stripe)}
 // warehouse racking
 for(const z of [-14,-9,-4,8,13]){for(const x of [-12,-8,8,12]){box(scene,x,3,z,.22,6,.22,rackBlue);for(const y of [1.2,3.2,5.2]){box(scene,x,y,z,.3,.18,4.8,stripe);box(scene,x,y+.45,z,.3,.7,4.8,rackBlue)}}}
+
+// Phase 04 — loading dock, pedestrian routes and blind-corner training props
+const dockConcrete=mat(0x87949b),trailerWhite=mat(0xc7d0d4),hazardRed=mat(0xc84a3d),walkGreen=mat(0x2f9b70),mirrorMat=new THREE.MeshStandardMaterial({color:0x9bd2df,metalness:.85,roughness:.18});
+ // Raised loading platform and dock face
+box(scene,-17,.65,-21,13,1.3,5,dockConcrete);
+box(scene,-17,1.55,-23.25,5.8,1.8,.35,dark);
+box(scene,-17,2.5,-23.25,5.3,.16,.18,metal);
+ // Dock shelter and parked trailer
+for(const x of [-20,-14])box(scene,x,2.3,-24.2,.35,3.2,.45,rubber);
+box(scene,-17,3.9,-24.2,6.5,.35,.5,dark);
+box(scene,-17,2.2,-27.4,7.5,3.8,10,trailerWhite);
+for(const x of [-19.5,-14.5])for(const z of [-30,-25]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.28,24),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.65,z);scene.add(wheel)}
+ // Dock approach hazard markings
+for(let i=0;i<8;i++)box(scene,-22.6+i*1.6,.025,-18.2,.75,.035,1.1,hazardRed);
+ // Pedestrian-only green walkway and zebra crossing
+box(scene,5,.018,0,1.9,.035,34,walkGreen);
+for(let i=0;i<7;i++)box(scene,3.8+i*.55,.04,3,.3,.04,3.2,stripe);
+for(let z=-12;z<=12;z+=4)box(scene,5,.05,z,1.1,.04,.12,mat(0xd8f1e4));
+ // Blind-corner safety mirror and warning bollards
+const mirror=new THREE.Mesh(new THREE.CircleGeometry(.72,32),mirrorMat);mirror.position.set(6,3,-8);mirror.rotation.y=-Math.PI/4;scene.add(mirror);
+const mirrorFrame=new THREE.Mesh(new THREE.TorusGeometry(.75,.09,8,32),metal);mirrorFrame.position.copy(mirror.position);mirrorFrame.rotation.copy(mirror.rotation);scene.add(mirrorFrame);
+for(const z of [-10,-6]){const post=box(scene,3.4,.65,z,.22,1.3,.22,hazardRed);post.castShadow=true}
+ // Pedestrian crossing sign (simple 3D signboard)
+box(scene,6.4,2.25,9,.12,2.8,.12,dark);box(scene,6.4,3.45,9,1.35,.85,.12,walkGreen);
+box(scene,6.4,3.45,8.92,.95,.55,.025,trailerWhite);
+ // Emergency stop station and marked safe parking bay
+box(scene,-6,.04,17,4,.04,5,walkGreen);
+for(const x of [-8,-4])box(scene,x,.07,17,.08,.08,5,stripe);
+for(const z of [14.5,19.5])box(scene,-6,.07,z,4,.08,.08,stripe);
+box(scene,-11,1.05,17,.75,1.8,.35,hazardRed);box(scene,-11,2.05,17,.9,.22,.45,stripe);
 function makePallet(x,z){const g=new THREE.Group();g.position.set(x,0,z);for(let i=-1;i<=1;i++)box(g,0,.16,i*.48,1.3,.18,.2,wood);for(let i=-1;i<=1;i++)box(g,0,.06,i*.48,1.3,.12,.2,wood);const load=box(g,0,.85,0,1.1,1.15,1.15,wood);for(let i=0;i<3;i++)box(g,0,.45+i*.3,.59,1.1,.035,.025,mat(0x9e713e));scene.add(g);return g}
 const pallet=makePallet(0,-5);makePallet(-10,9);makePallet(11,10);
 const targetRing=new THREE.Mesh(new THREE.RingGeometry(.95,1.12,48),new THREE.MeshBasicMaterial({color:0x35ff9b,side:THREE.DoubleSide}));targetRing.rotation.x=-Math.PI/2;targetRing.position.set(0,.03,-5);scene.add(targetRing);
