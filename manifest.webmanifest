@@ -1,0 +1,11 @@
+{
+  "name": "SSW Warehouse PRO",
+  "short_name": "Warehouse PRO",
+  "description": "3D warehouse and forklift skills training simulator",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b121a",
+  "theme_color": "#101a24",
+  "icons": []
+}
